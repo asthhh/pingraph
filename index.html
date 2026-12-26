@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pingraph: graphs a blind student can feel</title>
+<meta name="description" content="Turn a formula or a table into a tactile graph with braille labels. Print the back, prick the dots, turn the sheet over.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230b4a5b'/><g fill='white'><circle cx='6' cy='7' r='2'/><circle cx='9' cy='15' r='2'/><circle cx='13' cy='21' r='2'/><circle cx='19' cy='21' r='2'/><circle cx='23' cy='15' r='2'/><circle cx='26' cy='7' r='2'/></g></svg>">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <div><h1>Pingraph</h1><p data-t="lead"></p></div>
+  <nav aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ru" lang="ru">Русский</button><button type="button" data-lang="kk" lang="kk">Қазақша</button></nav>
+</header>
+<main>
+  <form id="form" autocomplete="off">
+    <label class="wide"><span data-t="examples"></span><select id="example"></select></label>
+    <fieldset class="kinds"><legend data-t="what"></legend>
+      <label><input type="radio" name="type" value="function" checked><span data-t="kFunction"></span></label>
+      <label><input type="radio" name="type" value="points"><span data-t="kPoints"></span></label>
+      <label><input type="radio" name="type" value="bars"><span data-t="kBars"></span></label>
+      <label><input type="radio" name="type" value="shape"><span data-t="kShape"></span></label>
+    </fieldset>
+    <div id="fnBox">
+      <label class="wide"><span data-t="formula"></span><span class="fx">y =<input id="f1" spellcheck="false" autocapitalize="off"></span></label>
+      <label class="wide"><span data-t="formula2"></span><span class="fx">y =<input id="f2" spellcheck="false" autocapitalize="off"></span></label>
+      <div class="four">
+        <label><span data-t="from"></span><input id="x0" inputmode="text"></label><label><span data-t="to"></span><input id="x1"></label>
+        <label><span data-t="yFrom"></span><input id="y0"></label><label><span data-t="yTo"></span><input id="y1"></label>
+      </div>
+    </div>
+    <div id="dataBox" hidden>
+      <label class="wide"><span id="rowsLabel"></span><textarea id="rows" rows="8" spellcheck="false"></textarea></label>
+      <p class="quiet" id="shapeHelp" data-t="shapeHelp"></p>
+      <label class="check" id="joinBox"><input type="checkbox" id="join"><span data-t="join"></span></label>
+    </div>
+    <label class="wide"><span data-t="title"></span><input id="title"></label>
+    <label class="wide"><span data-t="brailleIn"></span><select id="blang"><option value="en">English</option><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label>
+  </form>
+  <section id="work" aria-labelledby="side">
+    <div class="bar"><h2 id="side"></h2><button type="button" id="turn" data-t="turn"></button></div>
+    <div id="scene"><div id="card"><div class="face frontface" id="front"></div><div class="face backface" id="back"></div></div></div>
+    <div id="error" role="alert"></div>
+    <div id="notes" role="status"></div>
+    <div class="actions"><button type="button" id="print" class="main" data-t="print"></button><button type="button" id="printFront" data-t="printFront"></button><button type="button" id="svg" data-t="svg"></button><button type="button" id="copy" data-t="copy"></button><button type="button" id="listen"></button></div>
+    <p class="quiet" data-t="frontNote"></p><p class="quiet" data-t="listenNote"></p>
+  </section>
+  <section id="wordsBox"><h2 data-t="words"></h2><p class="quiet" data-t="wordsNote"></p><div id="words"></div></section>
+  <section id="how"><h2 data-t="how"></h2><ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li><li data-t="s4"></li></ol></section>
+  <section id="limits"><h2 data-t="limits"></h2><p data-t="l1"></p><p data-t="l2"></p><p data-t="l3"></p></section>
+</main>
+<div id="paper" aria-hidden="true"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
