@@ -183,12 +183,15 @@ export function layout(spec) {
     const n = spec.data.length, slot = (right - left - GAP) / n, w = Math.min(slot - GAP, 34);
     if (w < 6) fail('eBars');
     if (Y[0] < 0) line([left + LINE, sy(0)], [right, sy(0)], 'zero', 6);
+    // Names that feel the same once they are cut, such as "week 1" and "week 2", become numbers from left to right.
+    const cells = Math.max(1, Math.floor((slot - GAP - DOT) / CELL) + 1), cut = spec.data.map(d => B(d[0]).slice(0, cells).join('|')), numbered = new Set(cut).size < new Set(spec.data.map(d => d[0])).size;
+    if (numbered) notes.push(['nNumbered']);
     spec.data.forEach(([name, v], i) => {
       const a = left + GAP + slot * i + (slot - GAP - w) / 2, b = a + w, y = sy(v), z = sy(0);
       if (Math.abs(z - y) > 1) { const e = v > 0 ? z - LINE : z + LINE; const P = v > 0 ? [[a, Math.max(e, y)], [a, y], [b, y], [b, Math.max(e, y)]] : [[a, Math.min(e, y)], [a, y], [b, y], [b, Math.min(e, y)]];
         for (let k = 1; k < 4; k++) { const [p, q] = [P[k - 1], P[k]], m = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / CURVE)); for (let j = k === 1 ? 0 : 1; j <= m; j++) dots.push({ x: p[0] + (q[0] - p[0]) * j / m, y: p[1] + (q[1] - p[1]) * j / m, t: 'big', kind: 'bar' }); } }
       if (Math.abs(z - y) <= 1 && !notes.some(q => q[0] === 'nFlat')) notes.push(['nFlat']);
-      const fit = Math.max(1, Math.floor((slot - GAP - DOT) / CELL) + 1), c = B(name); if (c.length > fit) { c.length = fit; if (!notes.some(s => s[0] === 'nNames')) notes.push(['nNames']); }
+      const fit = Math.max(1, Math.floor((slot - GAP - DOT) / CELL) + 1), c = B(numbered ? String(i + 1) : name); if (c.length > fit) { c.length = fit; if (!notes.some(s => s[0] === 'nNames')) notes.push(['nNames']); }
       put(dots, c, (a + b) / 2 - cellsWide(c.length) / 2, bottom + 4 + GAP - DOT / 2, 'label');
     });
   }
