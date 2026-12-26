@@ -43,6 +43,10 @@ Where lines meet, the less important one gives way: a zero line stops before the
 - that the sound rises where the curve rises and stays silent across a break;
 - that curve dots lie on the curve, breaks stay open, and the back is the exact mirror image.
 
+## Sheets to try
+
+[Three ready pages](docs/print-sheets.pdf): a circle (192 dots), a triangle (276) and a parabola (423). Print at 100% on thick paper and check the 100 mm ruler.
+
 ## Limits
 
 - No blind reader has tested a finished sheet yet. The spacing follows published guidance, but only a reader can say how it feels.
