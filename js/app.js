@@ -77,7 +77,7 @@ function listen() {
   const step = () => { const t = ctx.currentTime - t0; if (t > end + .2) return hush(); let i = T.findIndex(p => p.t > t); i = Math.max(0, (i < 0 ? T.length : i) - 1); const p = T[i]; ring.setAttribute('cx', p.x); ring.setAttribute('cy', p.y); ring.setAttribute('opacity', p.on ? 1 : 0); playing.id = requestAnimationFrame(step); }; step();
 }
 // The voice speaks only if this device has one for the language; the words are always on the screen.
-const quiet = () => window.speechSynthesis?.cancel(), voice = t => { quiet(); const S = window.speechSynthesis; if (!S || (ui !== 'en' && !S.getVoices().some(v => v.lang.toLowerCase().startsWith(ui)))) return; const u = new SpeechSynthesisUtterance(t); u.lang = { en: 'en-US', ru: 'ru-RU', kk: 'kk-KZ' }[ui]; S.speak(u); };
+const quiet = () => window.speechSynthesis?.cancel(), voice = t => { quiet(); const S = window.speechSynthesis; if (!S || (ui !== 'en' && !S.getVoices().some(v => v.lang.toLowerCase().startsWith(ui)))) return; const u = new SpeechSynthesisUtterance(t.replace(/(^|[\s(=:,])[-−](?=\d)/g, `$1${ui === 'en' ? 'minus' : 'минус'} `)); /* some voices skip the sign */ u.lang = { en: 'en-US', ru: 'ru-RU', kk: 'kk-KZ' }[ui]; S.speak(u); };
 function feel() { if (!now) return; hush(); const { spec, L } = now; new Feel({ dots: L.dots, marks: places(spec, L), origin: spec.type === 'shape' ? { x: 0, y: PAGE.h } : { x: L.box.left, y: L.box.bottom } }, $('feelBox'), { draw: x => wrap(relief(L.dots) + x), voice, hush: quiet, W: TALK[ui] }).open(); }
 function speak() {
   document.documentElement.lang = ui; document.querySelectorAll('[data-t]').forEach(e => { e.textContent = W()[e.dataset.t]; });
