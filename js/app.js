@@ -1,5 +1,6 @@
 import { layout, describe, mirror, readShape, trace, PAGE, fail } from './graph.js';
 import { WORDS } from './words.js';
+import { Feel, TALK } from './feel.js'; import { places } from './places.js';
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Day length on the 21st of each month at 51.2 N, from the sunrise equation (sun's upper edge on the horizon, with refraction).
 const day = m => { const r = Math.PI / 180, n = Math.floor(30.44 * (m - 1)) + 21, d = Math.asin(.39779 * Math.sin((278.97 + .985647 * (n - 1) + 1.914 * Math.sin((n - 3) * .9856 * r)) * r)), p = 51.17 * r; return Math.round(Math.acos((Math.sin(-.833 * r) - Math.sin(p) * Math.sin(d)) / (Math.cos(p) * Math.cos(d))) / r / 7.5 * 10) / 10; };
@@ -59,7 +60,7 @@ function draw() {
     $('error').textContent = ''; $('notes').innerHTML = [w.dots(L.dots.length, Math.max(1, Math.round(L.dots.length / 60))), ...L.notes.map(([k, a]) => typeof w[k] === 'function' ? w[k](a) : w[k])].map(s => `<p>${esc(s)}</p>`).join('');
     $('words').innerHTML = describe(spec, L, w).map(s => `<p>${esc(s)}</p>`).join('');
   } catch (e) { if (!w[e.message]) throw e; now = null; $('error').textContent = typeof w[e.message] === 'function' ? w[e.message](e.arg) : w[e.message]; $('notes').innerHTML = $('words').innerHTML = ''; $('front').innerHTML = $('back').innerHTML = ''; }
-  for (const b of ['print', 'printFront', 'svg', 'copy', 'listen']) $(b).disabled = !now;
+  for (const b of ['print', 'printFront', 'svg', 'copy', 'listen', 'feel']) $(b).disabled = !now;
   $('side').textContent = back ? w.back : w.front; $('card').classList.toggle('back', back); $('front').setAttribute('aria-hidden', back); $('back').setAttribute('aria-hidden', !back);
 }
 // ---------- sound ----------
@@ -75,6 +76,9 @@ function listen() {
   $('front').querySelector('svg').insertAdjacentHTML('beforeend', '<circle id="finger" r="5" fill="none" stroke="#b3261e" stroke-width="1.3" opacity="0"/>'); const ring = $('finger'); playing = { ctx, id: 0 };
   const step = () => { const t = ctx.currentTime - t0; if (t > end + .2) return hush(); let i = T.findIndex(p => p.t > t); i = Math.max(0, (i < 0 ? T.length : i) - 1); const p = T[i]; ring.setAttribute('cx', p.x); ring.setAttribute('cy', p.y); ring.setAttribute('opacity', p.on ? 1 : 0); playing.id = requestAnimationFrame(step); }; step();
 }
+// The voice speaks only if this device has one for the language; the words are always on the screen.
+const quiet = () => window.speechSynthesis?.cancel(), voice = t => { quiet(); const S = window.speechSynthesis; if (!S || (ui !== 'en' && !S.getVoices().some(v => v.lang.toLowerCase().startsWith(ui)))) return; const u = new SpeechSynthesisUtterance(t); u.lang = { en: 'en-US', ru: 'ru-RU', kk: 'kk-KZ' }[ui]; S.speak(u); };
+function feel() { if (!now) return; hush(); const { spec, L } = now; new Feel({ dots: L.dots, marks: places(spec, L), origin: spec.type === 'shape' ? { x: 0, y: PAGE.h } : { x: L.box.left, y: L.box.bottom } }, $('feelBox'), { draw: x => wrap(relief(L.dots) + x), voice, hush: quiet, W: TALK[ui] }).open(); }
 function speak() {
   document.documentElement.lang = ui; document.querySelectorAll('[data-t]').forEach(e => { e.textContent = W()[e.dataset.t]; });
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === ui)); const v = $('example').value;
@@ -95,7 +99,7 @@ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click'
   const k = $('example').value, l = $('blang').value, same = EX[k].name[l] === $('title').value && (EX[k].type === 'function' || EX[k].rows(l) === $('rows').value);
   ui = b.dataset.lang; if (same) { $('blang').value = ui; load(k); } speak(); draw(); try { localStorage.setItem('pingraph-ui', ui); } catch {}
 }));
-$('listen').addEventListener('click', listen); $('turn').addEventListener('click', () => { back = !back; draw(); });
+$('listen').addEventListener('click', listen); $('feel').addEventListener('click', feel); window.speechSynthesis?.getVoices(); $('turn').addEventListener('click', () => { back = !back; draw(); });
 const paper = side => { $('paper').innerHTML = wrap(side === 'back' ? backPage(now.L.dots, now.spec.title) : ink(now.L.dots)); };
 $('print').addEventListener('click', () => { paper('back'); print(); }); $('printFront').addEventListener('click', () => { paper('front'); print(); });
 $('svg').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([wrap(ink(now.L.dots), `width="${PAGE.w}mm" height="${PAGE.h}mm"`)], { type: 'image/svg+xml' })); a.download = 'pingraph.svg'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });

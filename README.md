@@ -6,6 +6,10 @@ Type a formula, a small table or the corners of a shape. Pingraph lays it out as
 
 Open `index.html` through any web server. There is no build step, no account and no server code.
 
+## Try it in one minute
+
+Open https://asthhh.github.io/pingraph/ and press **Feel it now, in the dark**. The screen goes black, every dot clicks under the mouse or finger, and a guide leads you to the turning points in English, Russian or Kazakh. At the end you see the graph and the path your finger took. It shows a sighted teacher what the paper will be like before anyone picks up a pin. Arrow keys work too.
+
 ## Why
 
 Machines that make tactile graphics are expensive: a compact embosser is [listed at £2,112 by RNIB](https://shop.rnib.org.uk/products/viewplus-tiger-embraille-embosser). In Astana, a teacher at school-gymnasium No. 10, which has five classes for blind and low-vision children, [told NewTimes.kz](https://newtimes.kz/obshchestvo/169759-kazahstanskie-shkoly-ne-mogut-obespechit-uchebnikami-nezryachih-detej) that science textbooks are missing for several grades. A graph for tomorrow's lesson should not have to wait for a machine.
@@ -14,6 +18,7 @@ Machines that make tactile graphics are expensive: a compact embosser is [listed
 
 - Functions (one or two), points, bars and geometric shapes with lettered corners, on A4.
 - **Listen**: a sound follows the lines the way a finger would. Pitch is height, left and right match the sheet, a click marks x = 0. A student can compare what the ear and the finger find.
+- **Feel it now, in the dark**: the sheet on a black screen, with clicks, vibration on phones that allow it, and spoken directions in centimetres.
 - Number axes, title and names in uncontracted braille: English, Russian and Kazakh.
 - A plain-words description of each page (turning points, side lengths, angles), so a blind teacher can check it with a screen reader before it is made.
 - A 100 mm ruler on the printout, because braille at the wrong scale cannot be read.
@@ -41,6 +46,7 @@ Where lines meet, the less important one gives way: a zero line stops before the
 - spacing and margins on 22 sample pages, dot by dot;
 - side lengths, angles and equal scale in shapes, and that every corner gets its letter;
 - that the sound rises where the curve rises and stays silent across a break;
+- that someone who only follows the spoken directions reaches every place, in all three languages;
 - that curve dots lie on the curve, breaks stay open, and the back is the exact mirror image.
 
 ## Sheets to try

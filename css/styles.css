@@ -61,3 +61,7 @@ fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:4px}
 @media(forced-colors:active){.kinds input:checked+span{outline:3px solid Highlight}}
 @page{size:A4 landscape;margin:0}
 @media print{html,body{background:#fff;margin:0}header,main{display:none}#paper{display:block}#paper svg{display:block;width:297mm;height:209.5mm}}
+#feelBox{border:0;margin:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#050d10;color:#fff}#feelBox[open]{display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;gap:14px;padding:16px clamp(12px,3vw,40px) 20px}
+#feelBox .dark{align-self:center;aspect-ratio:297/210;width:min(100%,calc((100dvh - 200px)*297/210));background:#0a161a;outline:1px solid #35525b;touch-action:none;cursor:none;user-select:none;-webkit-user-select:none}#feelBox .dark:focus-visible{outline:3px solid #fff}#feelBox .dark.lit{background:#c9dadd;cursor:auto}#feelBox .dark svg{display:block;width:100%;height:100%}
+#feelBox .cue{margin:0;font-size:clamp(20px,2.4vw,31px);line-height:1.25;font-weight:600;min-height:2.5em;max-width:46ch;text-align:center}#feelBox .row{display:flex;gap:10px;flex-wrap:wrap}#feelBox button{border-color:#fff;color:#fff}#feelBox button:hover{background:#0f6176}#feelBox button.main{background:#fff;color:var(--ink)}
+@media print{#feelBox{display:none!important}}

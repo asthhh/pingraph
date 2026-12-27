@@ -38,7 +38,7 @@
     <label class="wide"><span data-t="brailleIn"></span><select id="blang"><option value="en">English</option><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label>
   </form>
   <section id="work" aria-labelledby="side">
-    <div class="bar"><h2 id="side"></h2><button type="button" id="turn" data-t="turn"></button></div>
+    <div class="bar"><h2 id="side"></h2><div class="bar"><button type="button" id="feel" class="main" data-t="feel"></button><button type="button" id="turn" data-t="turn"></button></div></div>
     <div id="scene"><div id="card"><div class="face frontface" id="front"></div><div class="face backface" id="back"></div></div></div>
     <div id="error" role="alert"></div>
     <div id="notes" role="status"></div>
@@ -49,6 +49,7 @@
   <section id="how"><h2 data-t="how"></h2><ol><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li><li data-t="s4"></li></ol></section>
   <section id="limits"><h2 data-t="limits"></h2><p data-t="l1"></p><p data-t="l2"></p><p data-t="l3"></p></section>
 </main>
+<dialog id="feelBox"></dialog>
 <div id="paper" aria-hidden="true"></div>
 <script type="module" src="js/app.js"></script>
 </body>
