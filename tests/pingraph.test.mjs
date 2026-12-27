@@ -19,7 +19,7 @@ test('formulas', () => {
   for (const bad of ['', 'x+', 'sin x', '(x', 'alert(1)', 'x)', 'constructor', '__proto__']) assert.throws(() => compile(bad), Error, bad);
 });
 test('ticks are round and complete', () => { assert.deepEqual(ticks(-5, 5, 5), [-4, -2, 0, 2, 4]); assert.deepEqual(ticks(0, .3, 3), [0, .1, .2, .3]); });
-test('the back is the exact mirror image', () => { const L = layout(CASES[0]).dots, m = mirror(mirror(L)); L.forEach((d, i) => assert.ok(Math.abs(d.x - m[i].x) < 1e-9 && d.y === m[i].y)); assert.ok(Math.abs(mirror([{ x: 20 }])[0].x - 277) < 1e-9); });
+test('the back is the exact mirror image, on every sample page', () => { for (const c of CASES) { const L = layout(c).dots, back = mirror(L); assert.equal(back.length, L.length); L.forEach((d, i) => { assert.ok(Math.abs(back[i].x - (PAGE.w - d.x)) < 1e-9); assert.equal(back[i].y, d.y); assert.equal(back[i].t, d.t); }); } });
 test('dots along a line are evenly spaced', () => { const P = walk([[0, 0], [30, 0], [30, 30]], 3); for (let i = 1; i < P.length; i++) assert.ok(Math.abs(Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]) - 3) < 1e-6); });
 test('every page: inside the paper, no tearing, clear braille', () => {
   CASES.forEach((c, k) => {
