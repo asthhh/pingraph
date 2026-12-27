@@ -18,14 +18,13 @@ header :focus-visible{outline-color:#ffd54a}
 nav{display:flex;gap:4px}
 nav button{border-color:transparent;color:#fff;padding:8px 12px}nav button:hover{background:#0f6176}
 nav button[aria-pressed=true]{border-color:#fff}
-main{display:grid;grid-template-columns:minmax(290px,350px) minmax(0,1fr);grid-template-areas:"form work" "form words" "how limits";align-items:start;max-width:1500px;margin:auto}
+main{display:grid;grid-template-columns:minmax(290px,350px) minmax(0,1fr);grid-template-areas:"form work" "form words" "how how" "limits limits";align-items:start;max-width:1500px;margin:auto}
 form{grid-area:form;align-self:stretch;background:var(--panel);padding:24px clamp(16px,2vw,28px);display:flex;flex-direction:column;gap:18px}
 #work{grid-area:work;padding:24px clamp(16px,3vw,44px) 8px;min-width:0}
 #wordsBox{grid-area:words;padding:20px clamp(16px,3vw,44px) 32px}
 #how{grid-area:how}#limits{grid-area:limits}
 #how,#limits{padding:32px clamp(16px,2vw,28px) 44px;background:var(--card);align-self:stretch}
-#limits{padding-inline:clamp(16px,3vw,44px)}
-#how{grid-column:1/2}
+#how{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 36px;padding-inline:clamp(16px,2vw,28px)}#how h2{grid-column:1/-1}#limits{padding:0 clamp(16px,2vw,28px) 44px}
 #limits p{max-width:66ch;margin:12px 0 0}
 #how ol{padding-left:1.3em;margin:12px 0 0}#how li{margin-bottom:12px}
 label span,legend{font-weight:600}
@@ -65,3 +64,4 @@ fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:4px}
 #feelBox .dark{align-self:center;aspect-ratio:297/210;width:min(100%,calc((100dvh - 200px)*297/210));background:#0a161a;outline:1px solid #35525b;touch-action:none;cursor:none;user-select:none;-webkit-user-select:none}#feelBox .dark:focus-visible{outline:3px solid #fff}#feelBox .dark.lit{background:#c9dadd;cursor:auto}#feelBox .dark svg{display:block;width:100%;height:100%}
 #feelBox .cue{margin:0;font-size:clamp(20px,2.4vw,31px);line-height:1.25;font-weight:600;min-height:2.5em;max-width:46ch;text-align:center}#feelBox .row{display:flex;gap:10px;flex-wrap:wrap}#feelBox button{border-color:#fff;color:#fff}#feelBox button:hover{background:#0f6176}#feelBox button.main{background:#fff;color:var(--ink)}
 @media print{#feelBox{display:none!important}}
+.making{margin:16px 0 0}.making img{display:block;width:100%;height:auto}.making p{margin:6px 0 0}@media(max-width:900px){#how{grid-template-columns:minmax(0,1fr)}}

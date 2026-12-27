@@ -4,6 +4,8 @@ Graphs a blind student can feel, made with a printer and a pin.
 
 Type a formula, a small table or the corners of a shape. Pingraph lays it out as a page of dots with braille labels and prints the **back** of that page as a mirror image. A teacher or parent pushes the dots through from the printed side, turns the sheet over, and the graph stands up in the right direction.
 
+![A drawing of the three steps: print the back and push each dot with a pin, about 7 minutes a sheet, then turn it over and the graph stands up](docs/7-making.jpg)
+
 Open `index.html` through any web server. There is no build step, no account and no server code.
 
 ## Try it in one minute
